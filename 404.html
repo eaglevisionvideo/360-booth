@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your 360° video · Eagle Vision Agency</title>
+<meta name="description" content="Your 360° video from the Eagle Vision Agency booth.">
+<meta name="theme-color" content="#293956">
+<meta property="og:title" content="Your 360° video is ready">
+<meta property="og:description" content="Eagle Vision Agency · 360 Booth">
+<meta property="og:image" content="/ev-logo.jpg">
+<link rel="apple-touch-icon" href="/ev-logo.jpg">
+<link rel="icon" href="/ev-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--red:#DE1E26; --navy:#2A3E59; --navy-bg:#293956; --blue:#517EA6; --pale:#BACBD9;
+--cream:#F2F1DF; --white:#F9F9F9; --grey:#4C4C4E; --ink:#1D1D1D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--white);color:var(--ink)}
+body{font-family:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100svh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+header{background:var(--navy-bg);padding:calc(env(safe-area-inset-top) + 14px) 20px 0;text-align:center;position:relative}
+header img{width:min(150px,40vw);height:auto;display:block;margin:0 auto 8px}
+header::after{content:"";display:block;height:28px;background:var(--white);border-radius:28px 28px 0 0;margin:0 -20px}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:4px 20px 24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.eyebrow{font-family:"Montserrat",sans-serif;font-weight:700;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px}
+.eyebrow::before,.eyebrow::after{content:"";width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.eyebrow::before{border-right:7px solid var(--blue)}
+.eyebrow::after{border-left:7px solid var(--blue)}
+h1{font-family:"Montserrat",sans-serif;font-weight:800;color:var(--navy);font-size:clamp(26px,7.4vw,34px);line-height:1.1;margin:10px 0 6px;white-space:nowrap}
+h1 .red{color:var(--red)}
+.rule{width:120px;height:2px;background:var(--blue);margin:8px auto 18px}
+.player{width:100%;border-radius:18px;overflow:hidden;background:var(--navy);box-shadow:0 12px 30px rgba(42,62,89,.22);aspect-ratio:9/16;max-height:50svh;display:flex;align-items:center;justify-content:center}
+.player video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:14px;padding:17px 18px;font-family:"Montserrat",sans-serif;font-weight:700;font-size:17px;letter-spacing:.02em;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:22px;height:22px;flex:none}
+.primary{background:var(--red);color:#fff;margin-top:20px;box-shadow:0 8px 20px rgba(222,30,38,.28)}
+.secondary{background:transparent;color:var(--navy);border:2px solid var(--pale);margin-top:10px;font-size:15px;padding:14px 18px}
+.hint{font-size:14px;color:var(--grey);margin-top:14px;line-height:1.45}
+.timer{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--navy);background:var(--cream);border-radius:99px;padding:7px 14px}
+.state{padding:40px 8px}
+.state p{color:var(--grey);line-height:1.5;margin-top:6px}
+.spinner{width:44px;height:44px;border-radius:50%;border:4px solid var(--pale);border-top-color:var(--red);animation:spin 1s linear infinite;margin:30px auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{background:var(--navy-bg);color:var(--pale);text-align:center;font-size:13px;padding:18px 20px calc(env(safe-area-inset-bottom) + 18px);line-height:1.6}
+footer a{color:#fff;text-decoration:none;font-weight:700}
+footer .tag{font-family:"Montserrat",sans-serif;letter-spacing:.24em;font-size:10px;text-transform:uppercase;color:var(--blue);margin-top:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<img src="/ev-logo.jpg" alt="Eagle Vision Agency" width="300" height="300">
+</header>
+<main>
+<div class="eyebrow">360 Booth</div>
+<section id="loading" class="state">
+<div class="spinner"></div>
+<p>Getting your video…</p>
+</section>
+<section id="ready" hidden style="width:100%">
+<h1>Your <span class="red">360°</span> video</h1>
+<div class="rule"></div>
+<div class="player"><video id="video" playsinline controls loop muted autoplay preload="auto"></video></div>
+<button id="save" class="btn primary" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+<span id="saveLabel">Download video</span>
+</button>
+<a id="file" class="btn secondary" href="#" download hidden>Download as a file instead</a>
+<p id="hint" class="hint"></p>
+<span id="timer" class="timer" hidden></span>
+</section>
+<section id="expired" class="state" hidden>
+<h1 style="white-space:normal">This video has expired</h1>
+<div class="rule"></div>
+<p>Booth videos are removed about an hour after they're first opened, to keep your video private.</p>
+<p>Ask the Eagle Vision team at the booth if you need another copy.</p>
+</section>
+<section id="invalid" class="state" hidden>
+<h1 style="white-space:normal">Link not found</h1>
+<div class="rule"></div>
+<p>This doesn't look like a booth video link. Try scanning the QR code again.</p>
+</section>
+</main>
+<footer>
+<div><a href="https://www.evvp.ca">evvp.ca</a> &nbsp;·&nbsp; Fort St. John, BC</div>
+<div class="tag">Your brand outfitters · Est. 1999</div>
+</footer>
+<script>
+(() => {
+const API = "https://vsuinroasmrusptmpdgy.supabase.co/functions/v1/spinbooth-get";
+const PATH_RE = /^\d{4}-\d{2}-\d{2}\/[a-z0-9-]{4,40}\.mp4$/;
+const $ = (id) => document.getElementById(id);
+const show = (id) => ["loading","ready","expired","invalid"].forEach(s => $(s).hidden = s !== id);
+// The link is 360.evvp.ca/?v=2026-12-04/abc123.mp4 (or 360.evvp.ca/2026-12-04/abc123.mp4).
+let path = new URLSearchParams(location.search).get("v") || location.pathname.replace(/^\/+/, "");
+if (path && !path.endsWith(".mp4")) path += ".mp4";
+if (!PATH_RE.test(path)) { show("invalid"); return; }
+const ua = navigator.userAgent;
+const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(ua);
+let shareFile = null;
+fetch(`${API}?v=${encodeURIComponent(path)}&json=1`, { cache: "no-store" })
+.then(r => r.json())
+.then(d => {
+if (d.status === "expired") return show("expired");
+if (d.status !== "ok") return show("invalid");
+const video = $("video");
+video.src = d.video;
+$("file").href = d.download;
+show("ready");
+// Phones: fetch the file in the background so "Save video" can hand it straight to
+// the share sheet (iPhone → "Save Video" puts it in Photos).
+const canShareFiles = !!(navigator.canShare && window.File) &&
+(() => { try { return navigator.canShare({ files: [new File([""], "t.mp4", { type: "video/mp4" })] }); } catch { return false; } })();
+if (canShareFiles && (isIOS || isAndroid)) {
+$("saveLabel").textContent = "Preparing video…";
+$("save").style.opacity = .7;
+$("file").hidden = false;
+$("hint").textContent = isIOS ? 'Tap "Save video", then choose "Save Video" to put it in your Photos.'
+: 'Tap "Save video", then pick where to keep it.';
+fetch(d.video).then(r => r.blob()).then(b => {
+shareFile = new File([b], d.download.split("download=")[1] || "EagleVision-360.mp4", { type: "video/mp4" });
+$("saveLabel").textContent = "Save video";
+$("save").style.opacity = 1;
+}).catch(() => { $("saveLabel").textContent = "Download video"; });
+} else {
+$("hint").textContent = isIOS ? 'It will open in Downloads. Tap the share icon, then "Save Video" to add it to Photos.'
+: "Your video will save to your Downloads folder.";
+}
+$("save").addEventListener("click", async () => {
+if (shareFile) {
+try { await navigator.share({ files: [shareFile], title: "My 360° video" }); return; }
+catch (e) { if (e && e.name === "AbortError") return; }
+}
+location.href = d.download;
+});
+// How long the link stays live.
+const ends = new Date(d.expires_at).getTime();
+const tick = () => {
+const mins = Math.max(0, Math.round((ends - Date.now()) / 60000));
+$("timer").hidden = false;
+$("timer").textContent = mins > 90 ? "Save it now · this link expires soon"
+: mins > 0 ? `Save it now · link expires in ${mins} min`
+: "This link is expiring now";
+};
+tick(); setInterval(tick, 30000);
+})
+.catch(() => {
+$("loading").innerHTML = '<p>Couldn\'t reach the video right now. Check your connection and refresh.</p>';
+});
+})();
+</script>
+</body>
+</html>
