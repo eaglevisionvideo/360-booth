@@ -63,7 +63,7 @@ footer .tag{font-family:"Montserrat",sans-serif;letter-spacing:.24em;font-size:1
 <p>Getting your video…</p>
 </section>
 <section id="ready" hidden style="width:100%">
-<h1>Your <span class="red">360°</span> video</h1>
+<h1 id="title">Your <span class="red">360°</span> video</h1>
 <div class="rule"></div>
 <div class="player"><video id="video" playsinline controls loop muted autoplay preload="auto"></video></div>
 <button id="save" class="btn primary" type="button">
@@ -93,7 +93,7 @@ footer .tag{font-family:"Montserrat",sans-serif;letter-spacing:.24em;font-size:1
 <script>
 (() => {
 const API = "https://vsuinroasmrusptmpdgy.supabase.co/functions/v1/spinbooth-get";
-const PATH_RE = /^\d{4}-\d{2}-\d{2}\/[a-z0-9-]{4,40}\.mp4$/;
+const PATH_RE = /^(supercut\/)?\d{4}-\d{2}-\d{2}\/[a-z0-9-]{4,40}\.mp4$/;
 const $ = (id) => document.getElementById(id);
 const show = (id) => ["loading","ready","expired","invalid"].forEach(s => $(s).hidden = s !== id);
 // The link is 360.evvp.ca/?v=2026-12-04/abc123.mp4 (or 360.evvp.ca/2026-12-04/abc123.mp4).
@@ -108,6 +108,11 @@ fetch(`${API}?v=${encodeURIComponent(path)}&json=1`, { cache: "no-store" })
 .then(r => r.json())
 .then(d => {
 if (d.status === "expired") return show("expired");
+const isSupercut = d.kind === "supercut";
+if (isSupercut) {
+$("title").innerHTML = 'Event <span class="red">supercut</span>';
+document.title = "Event supercut · Eagle Vision Agency";
+}
 if (d.status !== "ok") return show("invalid");
 const video = $("video");
 video.src = d.video;
@@ -144,6 +149,7 @@ const ends = new Date(d.expires_at).getTime();
 const tick = () => {
 const mins = Math.max(0, Math.round((ends - Date.now()) / 60000));
 $("timer").hidden = false;
+if (isSupercut) { $("timer").textContent = "Available until " + new Date(ends - 43200000).toLocaleDateString(undefined, { month: "long", day: "numeric" }); return; }
 $("timer").textContent = mins > 90 ? "Save it now · this link expires soon"
 : mins > 0 ? `Save it now · link expires in ${mins} min`
 : "This link is expiring now";
